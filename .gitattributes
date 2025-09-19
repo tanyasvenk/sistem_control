@@ -1,0 +1,9 @@
+# Конец строк
+* text=auto
+
+# Для конкретных типов файлов
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
