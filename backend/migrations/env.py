@@ -4,12 +4,11 @@ from alembic import context
 
 import sys
 import os
-from dotenv import load_dotenv
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from app.database import Base
-import app.models
+from dotenv import load_dotenv
 
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
