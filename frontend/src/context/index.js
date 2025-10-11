@@ -8,12 +8,14 @@ export const AuthProvider = ({ children }) => {
 
     const isAuth = !!user;
 
+
     useEffect(() => {
         const checkToken = async () => {
             const token = localStorage.getItem("token");
             if (!token) return;
             try {
                 const userData = await verifyTokenAPI(token);
+                console.log(userData)
                 setUser(userData);
             } catch {
                 setUser(null);

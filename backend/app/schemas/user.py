@@ -13,10 +13,17 @@ class UserRead(UserBase):
     username: str
     role: Optional[str] = None
 
+    model_config = {
+        "from_attributes": True
+    }
+
+class UserTokenData(BaseModel):
+    id: int
+    username: str
+    role: str | None = None
+
 class UserLogin(UserBase):
     password: str
 
 
-    model_config = {
-        "from_attributes": True  # вместо orm_mode
-    }
+

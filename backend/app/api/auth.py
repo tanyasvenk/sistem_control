@@ -15,7 +15,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail="Email уже зарегистрирован")
     new_user = user_crud.create_user(db, user)
     token = create_access_token({"sub": str(new_user.id)})
-    return {"access_token": token, "user": {"id": new_user.id, "username": new_user.username}, "token_type": "bearer"}
+    return {"access_token": token, "user": {"id": new_user.id, "username": new_user.username, "role": db_user.role}, "token_type": "bearer"}
 
 
 @router.post("/login")
@@ -24,4 +24,4 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
     if not db_user or not verify_password(user.password, db_user.password):
         raise HTTPException(status_code=400, detail="Неверный email или пароль")
     token = create_access_token({"sub": str(db_user.id)})
-    return {"access_token": token, "token_type": "bearer", "user": {"id": db_user.id, "username": db_user.username}}
+    return {"access_token": token, "token_type": "bearer", "user": {"id": db_user.id, "username": db_user.username, "role": db_user.role}}

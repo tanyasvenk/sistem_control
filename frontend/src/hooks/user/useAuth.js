@@ -8,6 +8,7 @@ export const useLogin = () => {
     const login = async (credentials) => {
         const data = await loginAPI(credentials); // { access_token, user: {id, username} }
         localStorage.setItem("token", data.access_token);
+        console.log(data.user)
         setUser(data.user);
     };
 

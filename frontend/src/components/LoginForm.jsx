@@ -11,7 +11,6 @@ const LoginForm = ({ switchToRegister }) => {
         try {
             await login(values); // { email, password }
             message.success("Вы успешно вошли!");
-            // здесь можно сделать редирект или закрыть модальное окно
         } catch (err) {
             message.error(err.response?.data?.detail || "Ошибка при входе");
         }

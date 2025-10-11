@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from app.schemas.user import UserCreate, UserRead
+from app.schemas.user import UserCreate, UserRead, UserTokenData
 from app.models.user import User
 from app.crud import user_crud
 from app.database import get_db
@@ -18,7 +18,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         raise HTTPException(status_code=404, detail="Пользователь не найден")
     return user
 
-@router.get("/me", response_model=UserRead)
+@router.get("/me", response_model=UserTokenData)
 def read_current_user(current_user: User = Depends(get_current_user)):
     return current_user
 

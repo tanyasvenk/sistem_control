@@ -9,6 +9,7 @@ def create_user(db: Session, user: UserCreate) -> User:
         username=user.username,
         email=user.email,
         password=get_password_hash(user.password),
+        role="engineer"
     )
     db.add(db_user)
     db.commit()
