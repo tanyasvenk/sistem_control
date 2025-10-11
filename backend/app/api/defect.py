@@ -8,10 +8,13 @@ from app.schemas.defect import (
     AttachmentCreate,
     GiveTaskRequest,
     CommentRead,
-    AttachmentRead
+    AttachmentRead,
+    HistoryRead
 )
 from app.crud import defect_crud
 from app.database import get_db
+from app.crud.defect_crud import get_history
+from app.schemas.defect import HistoryRead
 
 router = APIRouter()
 
@@ -64,3 +67,24 @@ def create_comment_endpoint(comment: CommentCreate, db: Session = Depends(get_db
 @router.post("/attachment", response_model=AttachmentRead)
 def create_attachment(attachment: AttachmentCreate, db: Session = Depends(get_db)):
     return defect_crud.create_attachment(db, attachment)
+
+
+
+@router.get("/history", response_model=list[HistoryRead])
+def read_history(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    histories = get_history(db, skip=skip, limit=limit)
+    result = []
+    for h in histories:
+        result.append(
+            HistoryRead(
+                id=h.id,
+                change=h.change,
+                defect_id=h.defect_id,
+                user_id=h.user_id,
+                date=h.date,
+                user_name=h.user.username if h.user else None,
+                defect_name=h.defect.title if h.defect else None,
+                project_name=h.defect.project.title if h.defect and h.defect.project else None
+            )
+        )
+    return result

@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from app.models.user import User
 from app.models.defect import Defect, History, Comment, Attachment
 from app.schemas.defect import DefectCreate, DefectUpdate, CommentCreate, AttachmentCreate
@@ -122,10 +122,22 @@ def give_task(db: Session, user_id: int, defect_id: int, end_date: datetime, ass
         defect_id=db_defect.id,
         change=f"Инженер {user.username} назначен исполнителем задачи. Срок выполнения до {end_date.strftime('%Y-%m-%d %H:%M')}",
         date=datetime.utcnow(),
-        user_id=assigned_by_user_id  # кто назначил инженера
+        user_id=assigned_by_user_id
+
     )
     db.add(history_entry)
 
     db.commit()
     db.refresh(db_defect)
     return {"defect": db_defect}
+
+
+
+def get_history(db: Session, skip: int = 0, limit: int = 100):
+    return db.query(History) \
+        .options(
+        joinedload(History.user),
+        joinedload(History.defect).joinedload(Defect.project)
+    ) \
+        .offset(skip).limit(limit).all()
+

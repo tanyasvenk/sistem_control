@@ -73,10 +73,14 @@ class HistoryCreate(HistoryBase):
 class HistoryRead(HistoryBase):
     id: int
     date: Optional[datetime] = None
+    user_name: Optional[str] = None
+    defect_name: Optional[str] = None
+    project_name: Optional[str] = None
 
     model_config = {
-        "from_attributes": True  # вместо orm_mode
+        "from_attributes": True
     }
+
 
 class AttachmentBase(BaseModel):
     path: str
